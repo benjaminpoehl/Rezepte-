@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Rezepte</title>
+<style>
+:root{
+  --bg:#FBF6EE; --card:#FFFFFF; --text:#2A2420; --muted:#7A6F66; --line:#E9DFD2;
+  --accent:#C8442B; --accent-text:#FFFFFF; --soft:#F6E4DC;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1B1815; --card:#262220; --text:#F1E9DF; --muted:#A3978B; --line:#38322E;
+    --accent:#E8694E; --accent-text:#1B1815; --soft:#3A2A24; }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font:17px/1.5 system-ui,-apple-system,Roboto,sans-serif}
+body{padding:0 16px 96px;max-width:640px;margin:0 auto}
+h1{font-size:30px;line-height:1.15;margin:20px 0 4px;letter-spacing:-.02em}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:28px 0 10px;font-weight:600}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:56px;margin:0 -8px}
+.icon-btn{min-width:48px;height:48px;padding:0 12px;border-radius:24px;color:var(--accent);font-weight:600}
+.icon-btn:active{background:var(--soft)}
+.muted{color:var(--muted)}
+.search{width:100%;height:48px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:0 16px;margin:14px 0 6px;outline:none}
+.search:focus,.field:focus{border-color:var(--accent)}
+.card{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:12px}
+.card:active{background:var(--soft)}
+.card b{display:block;font-size:19px}
+.fab{position:fixed;right:20px;bottom:24px;height:56px;padding:0 22px;border-radius:28px;background:var(--accent);color:var(--accent-text);font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.portions{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 8px 8px 18px;margin-top:18px}
+.stepper{display:flex;align-items:center;gap:4px}
+.stepper button{width:48px;height:48px;border-radius:24px;background:var(--soft);color:var(--accent);font-size:24px;line-height:1}
+.stepper span{min-width:36px;text-align:center;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
+ul,ol{list-style:none;margin:0;padding:0}
+.ing li{display:flex;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.ing li.done{opacity:.4;text-decoration:line-through}
+.ing .q{flex:0 0 84px;font-weight:700;font-variant-numeric:tabular-nums}
+.steps li{display:flex;gap:14px;padding:12px 0}
+.steps li.done{opacity:.4}
+.steps .n{flex:0 0 32px;height:32px;border-radius:16px;background:var(--soft);color:var(--accent);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.note{background:var(--soft);border-radius:14px;padding:14px 16px;white-space:pre-wrap}
+label{display:block;font-size:14px;color:var(--muted);margin:18px 0 6px}
+.field{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;outline:none}
+textarea.field{min-height:150px;resize:vertical;line-height:1.45}
+.row{display:flex;gap:12px}.row>div{flex:1}
+.primary{width:100%;height:52px;border-radius:14px;background:var(--accent);color:var(--accent-text);font-weight:600;margin-top:24px}
+.danger{width:100%;height:52px;color:var(--accent);margin-top:8px}
+.empty{text-align:center;color:var(--muted);padding:48px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ---------- Eingebaute Rezepte ----------
+var BUILTIN = [
+  {
+    id: 'carbonara',
+    title: 'Spaghetti Carbonara',
+    portions: 2,
+    time: '25 Min',
+    ingredients: [
+      {q: 200, u: 'g', n: 'Spaghetti'},
+      {q: 100, u: 'g', n: 'Guanciale (oder Pancetta)'},
+      {q: 3, u: '', n: 'Eigelb'},
+      {q: 1, u: '', n: 'ganzes Ei'},
+      {q: 50, u: 'g', n: 'Pecorino Romano, fein gerieben'},
+      {q: null, u: '', n: 'Schwarzer Pfeffer, frisch gemahlen'},
+      {q: null, u: '', n: 'Salz fürs Nudelwasser'}
+    ],
+    steps: [
+      'Nudelwasser aufsetzen und salzen. Guanciale in Streifen schneiden.',
+      'Guanciale ohne Öl in einer kalten Pfanne aufsetzen und bei mittlerer Hitze knusprig auslassen. Pfanne vom Herd nehmen.',
+      'Eigelb, Ei, Pecorino und reichlich Pfeffer in einer Schüssel zu einer dicken Creme verrühren.',
+      'Spaghetti al dente kochen. Eine Tasse Nudelwasser abschöpfen.',
+      'Spaghetti tropfnass in die Pfanne zum Guanciale geben und im Fett schwenken. Die Pfanne darf nicht mehr auf der heißen Platte stehen.',
+      'Ei-Käse-Creme dazugeben und zügig unterrühren. Mit Nudelwasser schluckweise cremig ziehen – nicht stocken lassen.',
+      'Sofort servieren, mit Pecorino und Pfeffer bestreuen.'
+    ],
+    notes: 'PLATZHALTER: Das ist eine klassische Standard-Carbonara, noch nicht eure Version von gestern. Über „Bearbeiten“ anpassen.'
+  }
+];
+
+// ---------- Speicher ----------
+var KEY = 'rezepte.v1';
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {custom:{},deleted:[]}; }catch(e){ return {custom:{},deleted:[]}; } }
+function save(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
+function all(){
+  var s = load(), out = [];
+  BUILTIN.forEach(function(r){ if(s.deleted.indexOf(r.id) < 0 && !s.custom[r.id]) out.push(r); });
+  Object.keys(s.custom).forEach(function(id){ out.push(s.custom[id]); });
+  return out.sort(function(a,b){ return a.title.localeCompare(b.title, 'de'); });
+}
+function find(id){ return all().filter(function(r){ return r.id === id; })[0]; }
+
+// ---------- Helfer ----------
+var UNITS = ['g','kg','ml','l','cl','dl','EL','TL','Prise','Prisen','Stück','Stk','Bund','Zehe','Zehen','Dose','Dosen','Pck','Pck.','Becher','Tasse','Tassen','Scheibe','Scheiben','Msp','Msp.'];
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function fmt(n){
+  var r = n >= 100 ? Math.round(n/5)*5 : n >= 10 ? Math.round(n) : Math.round(n*4)/4;
+  if(r === 0) r = Math.round(n*100)/100;
+  return String(r).replace('.', ',');
+}
+function parseIng(line){
+  var m = line.match(/^(\d+(?:[.,]\d+)?)\s*(\S+)?\s*(.*)$/);
+  if(!m) return {q:null, u:'', n:line};
+  var q = parseFloat(m[1].replace(',', '.')), u = m[2] || '', rest = m[3] || '';
+  if(UNITS.indexOf(u) < 0){ rest = (u + ' ' + rest).trim(); u = ''; }
+  return {q:q, u:u, n:rest};
+}
+function ingLine(i){ return ((i.q != null ? String(i.q).replace('.', ',') + (i.u ? ' ' + i.u : '') + ' ' : '') + i.n).trim(); }
+
+// ---------- Ansichten ----------
+var app = document.getElementById('app');
+var portionsFor = {};
+
+function viewList(){
+  var list = all();
+  app.innerHTML =
+    '<h1>Rezepte</h1><div class="muted">Alles, was ich kochen kann</div>' +
+    '<input class="search" id="q" type="search" placeholder="Suchen" autocomplete="off">' +
+    '<div id="list"></div>' +
+    '<button class="fab" id="add">+ Rezept</button>';
+  function draw(){
+    var q = document.getElementById('q').value.trim().toLowerCase();
+    var f = list.filter(function(r){ return !q || r.title.toLowerCase().indexOf(q) >= 0 ||
+      r.ingredients.some(function(i){ return i.n.toLowerCase().indexOf(q) >= 0; }); });
+    document.getElementById('list').innerHTML = f.length ? f.map(function(r){
+      return '<button class="card" data-id="' + esc(r.id) + '"><b>' + esc(r.title) + '</b><span class="muted">' +
+        esc([r.time, r.portions + (r.portions === 1 ? ' Portion' : ' Portionen')].filter(Boolean).join(' · ')) + '</span></button>';
+    }).join('') : '<div class="empty">' + (list.length ? 'Nichts gefunden.' : 'Noch keine Rezepte.') + '</div>';
+  }
+  draw();
+  document.getElementById('q').oninput = draw;
+  document.getElementById('list').onclick = function(e){ var c = e.target.closest('.card'); if(c) location.hash = '#/r/' + c.dataset.id; };
+  document.getElementById('add').onclick = function(){ location.hash = '#/new'; };
+}
+
+function viewDetail(id){
+  var r = find(id);
+  if(!r){ location.replace('#/'); return; }
+  var p = portionsFor[id] || r.portions;
+  function draw(){
+    var k = p / r.portions;
+    app.innerHTML =
+      '<div class="top"><button class="icon-btn" id="back">‹ Rezepte</button><button class="icon-btn" id="edit">Bearbeiten</button></div>' +
+      '<h1>' + esc(r.title) + '</h1>' + (r.time ? '<div class="muted">' + esc(r.time) + '</div>' : '') +
+      '<div class="portions"><span>Portionen</span><div class="stepper"><button id="minus" aria-label="weniger">−</button><span>' + p +
+      '</span><button id="plus" aria-label="mehr">+</button></div></div>' +
+      '<h2>Zutaten</h2><ul class="ing">' + r.ingredients.map(function(i){
+        return '<li><span class="q">' + (i.q != null ? esc(fmt(i.q * k) + (i.u ? ' ' + i.u : '')) : '') + '</span><span>' + esc(i.n) + '</span></li>';
+      }).join('') + '</ul>' +
+      '<h2>Zubereitung</h2><ol class="steps">' + r.steps.map(function(s, n){
+        return '<li><span class="n">' + (n + 1) + '</span><span>' + esc(s) + '</span></li>';
+      }).join('') + '</ol>' +
+      (r.notes ? '<h2>Notizen</h2><div class="note">' + esc(r.notes) + '</div>' : '');
+    document.getElementById('back').onclick = function(){ history.length > 1 ? history.back() : (location.hash = '#/'); };
+    document.getElementById('edit').onclick = function(){ location.hash = '#/e/' + id; };
+    document.getElementById('minus').onclick = function(){ if(p > 1){ p--; portionsFor[id] = p; draw(); } };
+    document.getElementById('plus').onclick = function(){ if(p < 99){ p++; portionsFor[id] = p; draw(); } };
+    [].forEach.call(app.querySelectorAll('.ing li, .steps li'), function(li){ li.onclick = function(){ li.classList.toggle('done'); }; });
+  }
+  draw();
+}
+
+function viewEdit(id){
+  var r = id ? find(id) : null;
+  if(id && !r){ location.replace('#/'); return; }
+  app.innerHTML =
+    '<div class="top"><button class="icon-btn" id="back">‹ Abbrechen</button></div>' +
+    '<h1>' + (r ? 'Rezept bearbeiten' : 'Neues Rezept') + '</h1>' +
+    '<label for="t">Name</label><input class="field" id="t" value="' + esc(r ? r.title : '') + '">' +
+    '<div class="row"><div><label for="p">Portionen</label><input class="field" id="p" type="number" inputmode="numeric" min="1" value="' + (r ? r.portions : 2) + '"></div>' +
+    '<div><label for="z">Dauer</label><input class="field" id="z" placeholder="z. B. 25 Min" value="' + esc(r ? r.time : '') + '"></div></div>' +
+    '<label for="i">Zutaten – eine pro Zeile, Menge vorne (z. B. „200 g Spaghetti“)</label><textarea class="field" id="i">' + esc(r ? r.ingredients.map(ingLine).join('\n') : '') + '</textarea>' +
+    '<label for="s">Zubereitung – ein Schritt pro Zeile</label><textarea class="field" id="s">' + esc(r ? r.steps.join('\n') : '') + '</textarea>' +
+    '<label for="n">Notizen</label><textarea class="field" id="n" style="min-height:90px">' + esc(r ? r.notes : '') + '</textarea>' +
+    '<button class="primary" id="ok">Speichern</button>' +
+    (r ? '<button class="danger" id="del">Rezept löschen</button>' : '');
+  function lines(el){ return document.getElementById(el).value.split('\n').map(function(x){ return x.trim(); }).filter(Boolean); }
+  document.getElementById('back').onclick = function(){ history.back(); };
+  document.getElementById('ok').onclick = function(){
+    var title = document.getElementById('t').value.trim();
+    if(!title){ document.getElementById('t').focus(); return; }
+    var s = load(), nid = id || 'r' + Date.now();
+    s.custom[nid] = {
+      id: nid, title: title,
+      portions: Math.max(1, parseInt(document.getElementById('p').value, 10) || 1),
+      time: document.getElementById('z').value.trim(),
+      ingredients: lines('i').map(parseIng), steps: lines('s'),
+      notes: document.getElementById('n').value.trim()
+    };
+    save(s); delete portionsFor[nid];
+    if(id) history.back(); else location.replace('#/r/' + nid);
+  };
+  if(r) document.getElementById('del').onclick = function(){
+    if(!confirm('„' + r.title + '“ wirklich löschen?')) return;
+    var s = load(); delete s.custom[id];
+    if(BUILTIN.some(function(b){ return b.id === id; }) && s.deleted.indexOf(id) < 0) s.deleted.push(id);
+    save(s); history.go(-2);
+  };
+}
+
+function route(){
+  var h = location.hash, m;
+  window.scrollTo(0, 0);
+  if((m = h.match(/^#\/r\/(.+)$/))) viewDetail(decodeURIComponent(m[1]));
+  else if((m = h.match(/^#\/e\/(.+)$/))) viewEdit(decodeURIComponent(m[1]));
+  else if(h === '#/new') viewEdit(null);
+  else viewList();
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
