@@ -6,7 +6,7 @@ SDK=${ANDROID_HOME:-/home/user/android-sdk}; BT=$SDK/build-tools/35.0.0; JAR=$SD
 rm -rf build && mkdir -p build/gen build/classes build/dex
 $BT/aapt2 compile --dir res -o build/res.zip
 $BT/aapt2 link -o build/unaligned.apk -I $JAR --manifest AndroidManifest.xml -A assets --java build/gen \
-  --min-sdk-version 29 --target-sdk-version 34 --version-code 1 --version-name 1.0 build/res.zip
+  --min-sdk-version 29 --target-sdk-version 34 --version-code 2 --version-name 2.0 build/res.zip
 javac -source 11 -target 11 -nowarn -classpath $JAR -d build/classes $(find src build/gen -name '*.java')
 $BT/d8 --lib $JAR --min-api 29 --output build/dex $(find build/classes -name '*.class')
 (cd build/dex && zip -q -j ../unaligned.apk classes.dex)

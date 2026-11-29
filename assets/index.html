@@ -9,15 +9,17 @@
 :root{
   --bg:#FBF6EE; --card:#FFFFFF; --text:#2A2420; --muted:#7A6F66; --line:#E9DFD2;
   --accent:#C8442B; --accent-text:#FFFFFF; --soft:#F6E4DC;
+  --ok:#2F6B3F; --ok-bg:#E4F0E3; --warn:#A3231D; --warn-bg:#FBE3DF; --note:#6B5300; --note-bg:#FBF0C9;
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#1B1815; --card:#262220; --text:#F1E9DF; --muted:#A3978B; --line:#38322E;
-    --accent:#E8694E; --accent-text:#1B1815; --soft:#3A2A24; }
+    --accent:#E8694E; --accent-text:#1B1815; --soft:#3A2A24;
+    --ok:#9AD3A6; --ok-bg:#1F3024; --warn:#FF9A8F; --warn-bg:#3D1F1C; --note:#F0D675; --note-bg:#3A3215; }
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);
   font:17px/1.5 system-ui,-apple-system,Roboto,sans-serif}
-body{padding:0 16px 96px;max-width:640px;margin:0 auto}
+body{padding:0 16px 120px;max-width:640px;margin:0 auto}
 h1{font-size:30px;line-height:1.15;margin:20px 0 4px;letter-spacing:-.02em}
 h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:28px 0 10px;font-weight:600}
 button,input,textarea{font:inherit;color:inherit}
@@ -39,65 +41,210 @@ button{cursor:pointer;border:0;background:none;padding:0}
 ul,ol{list-style:none;margin:0;padding:0}
 .ing li{display:flex;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
 .ing li.done{opacity:.4;text-decoration:line-through}
-.ing .q{flex:0 0 84px;font-weight:700;font-variant-numeric:tabular-nums}
-.steps li{display:flex;gap:14px;padding:12px 0}
-.steps li.done{opacity:.4}
-.steps .n{flex:0 0 32px;height:32px;border-radius:16px;background:var(--soft);color:var(--accent);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
-.note{background:var(--soft);border-radius:14px;padding:14px 16px;white-space:pre-wrap}
+.ing .q{flex:0 0 92px;font-weight:700;font-variant-numeric:tabular-nums}
+.ing .box{flex:0 0 22px;height:22px;border:2px solid var(--muted);border-radius:6px;align-self:center}
+.ing li.done .box{background:var(--muted)}
+.ing small{display:block;color:var(--muted);font-size:14px}
 label{display:block;font-size:14px;color:var(--muted);margin:18px 0 6px}
 .field{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;outline:none}
 textarea.field{min-height:150px;resize:vertical;line-height:1.45}
-.row{display:flex;gap:12px}.row>div{flex:1}
-.primary{width:100%;height:52px;border-radius:14px;background:var(--accent);color:var(--accent-text);font-weight:600;margin-top:24px}
+.row{display:flex;gap:12px}.row>*{flex:1}
+.primary{width:100%;min-height:56px;border-radius:16px;background:var(--accent);color:var(--accent-text);font-weight:700;font-size:18px;margin-top:24px}
+.secondary{width:100%;min-height:56px;border-radius:16px;background:var(--soft);color:var(--accent);font-weight:600;margin-top:24px}
 .danger{width:100%;height:52px;color:var(--accent);margin-top:8px}
 .empty{text-align:center;color:var(--muted);padding:48px 0}
+.box-warn,.box-ok,.box-note{border-radius:14px;padding:12px 16px;margin-top:14px}
+.box-warn{background:var(--warn-bg)} .box-ok{background:var(--ok-bg)} .box-note{background:var(--note-bg)}
+.box-warn b,.box-ok b,.box-note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.box-warn b{color:var(--warn)} .box-ok b{color:var(--ok)} .box-note b{color:var(--note)}
+.box-note .x{float:right;color:var(--note);padding:0 4px;font-weight:700}
+.lesson{padding:10px 0;border-bottom:1px solid var(--line)}
+.lesson:last-child{border:0}
+.lesson span{display:block;color:var(--muted);font-size:15px}
+/* Kochmodus */
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.when{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:700;margin-top:22px}
+.cook h1{margin-top:4px;font-size:32px}
+.heat{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.heat span{border:2px solid var(--text);border-radius:12px;padding:6px 12px;font-weight:700}
+.heat span.off{border-style:dashed;font-weight:600}
+.do li{position:relative;padding:10px 0 10px 26px;font-size:20px;line-height:1.4}
+.do li:before{content:"";position:absolute;left:4px;top:21px;width:9px;height:9px;border-radius:3px;background:var(--accent)}
+.do li.done{opacity:.4;text-decoration:line-through}
+figure{margin:16px 0 0}
+figure img{width:100%;max-height:340px;object-fit:cover;border-radius:14px;display:block}
+figcaption{font-size:15px;color:var(--muted);margin-top:6px}
+figure.bad img{outline:4px solid var(--warn)} figure.bad figcaption{color:var(--warn);font-weight:600}
+figure.good img{outline:4px solid var(--ok)} figure.good figcaption{color:var(--ok);font-weight:600}
+.timer-btn{width:100%;min-height:56px;border-radius:16px;border:2px solid var(--accent);color:var(--accent);font-weight:700;margin-top:18px}
+.link{color:var(--muted);text-decoration:underline;margin-top:18px;min-height:44px}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px 14px}
+.foot .in{max-width:608px;margin:0 auto}
+.foot .row button{min-height:56px;border-radius:16px;font-weight:700;font-size:18px}
+.foot .back{flex:0 0 96px;background:var(--soft);color:var(--accent)}
+.foot .next{background:var(--accent);color:var(--accent-text)}
+#timers{position:fixed;left:0;right:0;top:0;z-index:5}
+#timers .t{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:640px;margin:0 auto;padding:8px 16px;background:var(--text);color:var(--bg);font-weight:600;border-bottom:1px solid var(--bg)}
+#timers .t span{font-variant-numeric:tabular-nums;font-size:20px}
+#timers .t button{min-height:40px;padding:0 14px;border-radius:12px;background:var(--bg);color:var(--text);font-weight:700}
+#timers .t.ring{background:var(--accent);color:var(--accent-text);animation:blink .6s infinite alternate}
+@keyframes blink{to{opacity:.65}}
 </style>
 </head>
 <body>
+<div id="timers"></div>
 <div id="app"></div>
 <script>
-// ---------- Eingebaute Rezepte ----------
+// ====================== Eingebaute Rezepte ======================
+// Carbonara: aus dem Kochabend vom 28.11.2026, in korrigierter Reihenfolge
+// (Guanciale zuerst fertig, erst dann die Nudeln).
 var BUILTIN = [
-  {
-    id: 'carbonara',
-    title: 'Spaghetti Carbonara',
-    portions: 2,
-    time: '25 Min',
-    ingredients: [
-      {q: 200, u: 'g', n: 'Spaghetti'},
-      {q: 100, u: 'g', n: 'Guanciale (oder Pancetta)'},
-      {q: 3, u: '', n: 'Eigelb'},
-      {q: 1, u: '', n: 'ganzes Ei'},
-      {q: 50, u: 'g', n: 'Pecorino Romano, fein gerieben'},
-      {q: null, u: '', n: 'Schwarzer Pfeffer, frisch gemahlen'},
-      {q: null, u: '', n: 'Salz fürs Nudelwasser'}
-    ],
-    steps: [
-      'Nudelwasser aufsetzen und salzen. Guanciale in Streifen schneiden.',
-      'Guanciale ohne Öl in einer kalten Pfanne aufsetzen und bei mittlerer Hitze knusprig auslassen. Pfanne vom Herd nehmen.',
-      'Eigelb, Ei, Pecorino und reichlich Pfeffer in einer Schüssel zu einer dicken Creme verrühren.',
-      'Spaghetti al dente kochen. Eine Tasse Nudelwasser abschöpfen.',
-      'Spaghetti tropfnass in die Pfanne zum Guanciale geben und im Fett schwenken. Die Pfanne darf nicht mehr auf der heißen Platte stehen.',
-      'Ei-Käse-Creme dazugeben und zügig unterrühren. Mit Nudelwasser schluckweise cremig ziehen – nicht stocken lassen.',
-      'Sofort servieren, mit Pecorino und Pfeffer bestreuen.'
-    ],
-    notes: 'PLATZHALTER: Das ist eine klassische Standard-Carbonara, noch nicht eure Version von gestern. Über „Bearbeiten“ anpassen.'
-  }
+{
+  id: 'carbonara',
+  title: 'Carbonara',
+  guided: true,
+  portions: 2,
+  time: '45 Min',
+  sub: 'Für euch zwei · 250 g Nudeln (140 g + 110 g)',
+  lessons: [
+    {bad: 'Der Guanciale war blass und weich wie aus der Packung – wir mussten ihn wegtun.',
+     fix: 'Guanciale zuerst ganz fertig braten (12–15 Min). Erst danach kommen die Nudeln ins Wasser.'},
+    {bad: 'Die Pfannen-Platte lief am Anfang gar nicht.',
+     fix: 'Nach dem Einschalten auf die Anzeige schauen, ob wirklich die Stufe dasteht.'},
+    {bad: 'Es waren nur 37 g Pecorino da.',
+     fix: 'Vor dem Start wiegen. Fehlt etwas, mit Parmigiano oder Grana auf 75 g auffüllen.'},
+    {bad: 'Die Creme war noch nicht verrührt, als die Nudeln schon in der Pfanne lagen.',
+     fix: 'Creme fertig rühren, bevor die Nudeln ins Wasser gehen.'},
+    {bad: 'Die Sauce war zuerst etwas zu flüssig.',
+     fix: 'Pfanne auf Stufe 2, 30–60 Sek ununterbrochen mischen, dann sofort vom Herd.'}
+  ],
+  good: 'Die Sauce war 10/10. An Mengen und Ablauf der Sauce nichts ändern.',
+  ingredients: [
+    {q: 250, u: 'g', n: 'Linguine oder Spaghetti', d: 'Rummo Linguine Nr. 13, Packung sagt 10 Min'},
+    {q: 165, u: 'g', n: 'Guanciale am Stück', d: 'mit Schwarte gewogen, ohne bleiben ca. 130–140 g'},
+    {q: 5, u: '', n: 'Eier', d: '4 Eigelb + 1 ganzes Ei'},
+    {q: 75, u: 'g', n: 'Pecorino Romano', d: 'jetzt wiegen! Zu wenig: mit Parmigiano auffüllen'},
+    {q: null, u: '', n: 'Schwarzer Pfeffer', d: 'ca. 1 TL frisch gemahlen'},
+    {q: 20, u: 'g', n: 'Salz', d: '1 gehäufter Esslöffel, fürs Nudelwasser'}
+  ],
+  tools: [
+    'Großer Topf mit Deckel', 'Große Pfanne', 'Messbecher 1 Liter', 'Waage', 'Brett und scharfes Messer',
+    'Reibe', 'Große Schüssel für die Creme', 'Kleine Schüssel und Becher fürs Eiweiß', 'Gabel, Esslöffel, Holzlöffel',
+    'Zange für die Nudeln', 'Tasse fürs Nudelwasser'
+  ],
+  toolsNote: 'Butter und Öl brauchst du nicht.',
+  steps: [
+    {t: 'Schwarte wegschneiden', when: 'Guanciale',
+     do: ['Guanciale aufs Brett. Die Schwarte ist die gelbliche, genarbte, harte Schicht.',
+          'Messer flach knapp darunter ansetzen und mit sägenden Bewegungen 2–3 mm dünn abschneiden.',
+          'Alles andere bleibt dran: das weiße Fett und die Seite mit Fleischstreifen und Pfeffer.'],
+     imgs: [{src: 'img/schwarte.jpg', cap: 'Diese gelbliche Oberfläche muss weg.'},
+            {src: 'img/schwarte_weg.jpg', cap: 'So sah es aus, als sie sauber weg war: nur noch weißes Fett.', kind: 'good'}],
+     see: 'Du siehst nur noch weißes Fett, nichts Gelbes und Hartes mehr.'},
+    {t: 'In Scheiben schneiden', when: 'Guanciale',
+     do: ['Quer durch alle Schichten senkrecht runterschneiden.', 'Jede Scheibe 0,5 cm dick.'],
+     imgs: [{src: 'img/schnitt1.jpg', cap: 'Rote Linien = Schnitte, Abstand 0,5 cm.'}],
+     see: 'Die Scheiben sind so dick wie ein halber kleiner Finger breit ist. Letztes Mal war die erste zu dick.'},
+    {t: 'In Stücke schneiden', when: 'Guanciale',
+     do: ['Scheiben flach hinlegen und eng zusammenschieben.', 'Quer durch alle auf einmal schneiden, alle 1 cm.'],
+     imgs: [{src: 'img/schnitt2.jpg', cap: 'Rote Linien = Schnitte, Abstand 1 cm.'},
+            {src: 'img/stuecke.jpg', cap: 'So sah das Ergebnis letztes Mal aus – genau richtig.', kind: 'good'}]},
+    {t: 'Guanciale in die kalte Pfanne', when: 'Herd',
+     heat: [{z: 'Pfanne', s: 'Stufe 5'}],
+     do: ['Alle Stücke in die kalte große Pfanne. Kein Öl.', 'Gleichmäßig verteilen.', 'Pfanne auf Stufe 5 stellen.', 'Timer starten.'],
+     warn: 'Die Platte lief am Anfang nicht. Schau auf die Anzeige: Steht bei der Pfanne wirklich eine 5?',
+     timer: {label: 'Guanciale prüfen', min: 12},
+     see: 'Spritzt es stark oder bräunt zu schnell: Stufe 4. Tut sich nach 3 Min kaum etwas: Stufe 6.'},
+    {t: 'Wasser aufsetzen', when: 'Während der Guanciale brät',
+     heat: [{z: 'Pfanne', s: 'Stufe 5'}, {z: 'Topf', s: 'Stufe 9'}],
+     do: ['3 Liter Wasser in den großen Topf: 3× den vollen Messbecher.', 'Deckel drauf, Stufe 9.',
+          '20 g Salz dazu (1 gehäufter Esslöffel). Das darf sofort rein.', 'Die Nudeln kommen NOCH NICHT rein.'],
+     see: 'Kocht das Wasser, bevor du so weit bist: Topf auf Stufe 2–3, Deckel bleibt drauf. Es wartet.'},
+    {t: 'Käse reiben', when: 'Während der Guanciale brät',
+     heat: [{z: 'Pfanne', s: 'Stufe 5'}, {z: 'Topf', s: 'Stufe 9'}],
+     do: ['Guanciale einmal umrühren.', 'Teller auf die Waage, auf 0 stellen.', '75 g Käse fein reiben.'],
+     warn: 'Der ganze Pecorino waren nur 37 g. Reicht er nicht: mit Parmigiano oder Grana bis 75 g auffüllen.',
+     see: 'Die Waage zeigt 75 g.'},
+    {t: 'Eier trennen', when: 'Während der Guanciale brät',
+     heat: [{z: 'Pfanne', s: 'Stufe 5'}, {z: 'Topf', s: 'Stufe 9'}],
+     do: ['Du brauchst 4 Eigelb + 1 ganzes Ei in der großen Schüssel.',
+          'Ei aufschlagen und über der kleinen Schüssel in die saubere Hand gleiten lassen.',
+          'Finger leicht spreizen: Das Eiweiß läuft durch, das Eigelb bleibt liegen. Eigelb in die große Schüssel.',
+          'Das 4 Mal. Das fünfte Ei kommt ganz in die große Schüssel.',
+          'Die 4 Eiweiß in einen Becher, Deckel drauf, Kühlschrank.'],
+     see: 'In der großen Schüssel liegen 5 Dotter, einer davon mit Eiweiß.'},
+    {t: 'Creme fertig rühren', when: 'Während der Guanciale brät',
+     heat: [{z: 'Pfanne', s: 'Stufe 5'}, {z: 'Topf', s: 'Stufe 9'}],
+     do: ['Den ganzen Käse zu den Eiern.', 'Ca. 1 TL frisch gemahlenen Pfeffer dazu.', 'Mit der Gabel kräftig zu einer dicken, glatten Creme verrühren.'],
+     warn: 'Die Creme war noch nicht verrührt, als die Nudeln schon in der Pfanne lagen. Jetzt fertig rühren.',
+     imgs: [{src: 'img/creme.jpg', cap: 'So sah sie aus, als sie perfekt war.', kind: 'good'}],
+     see: 'Eine gelbe, dicke Creme ohne trockene Käsenester.'},
+    {t: 'Guanciale prüfen', when: 'Der wichtigste Schritt',
+     heat: [{z: 'Pfanne', s: 'Stufe 5–6'}],
+     do: ['Schau in die Pfanne und vergleiche mit dem Foto.',
+          'Noch blass und rosa? Dann ist er NICHT fertig: Stufe 6, öfter umrühren, noch 3 Min. Dann wieder schauen.',
+          'Erst wenn er wirklich goldbraun und knusprig ist: Pfanne ausschalten und von der Platte ziehen.',
+          'Der fertige Guanciale wartet problemlos. Die Nudeln könnten das nicht.'],
+     warn: 'Hier ist es passiert: Er war noch blass, die Nudeln waren schon fertig, also ging er zu früh von der Platte.',
+     imgs: [{src: 'img/blass.jpg', cap: 'SO NICHT. Das war letztes Mal – zu blass, zu weich.', kind: 'bad'}],
+     timer: {label: 'Guanciale nochmal prüfen', min: 3},
+     see: 'Das Fett ist glasig, die Ränder sind rundum goldbraun, die Stücke klingen beim Rühren knusprig. Insgesamt 12–15 Min.'},
+    {t: 'Jetzt die Nudeln', when: 'Erst wenn der Guanciale fertig ist',
+     heat: [{z: 'Pfanne', s: 'aus', off: true}, {z: 'Topf', s: 'Stufe 9, dann 7'}],
+     do: ['Das Wasser muss sprudelnd kochen. Sonst Stufe 9 und warten.', 'Nudeln rein. Timer starten.',
+          'Nach 30 Sek die Nudeln runterdrücken und umrühren.', 'Topf auf Stufe 7, ohne Deckel.'],
+     timer: {label: 'Nudeln fertig', min: 8},
+     see: '8 Min sind Absicht, auch wenn auf der Packung 10 steht. Die Nudeln garen in der Pfanne fertig.'},
+    {t: 'Nudelwasser abschöpfen', when: 'Wenn der Nudel-Timer klingelt',
+     heat: [{z: 'Pfanne', s: 'aus', off: true}, {z: 'Topf', s: 'Stufe 2'}],
+     do: ['Topf auf Stufe 2. Die Nudeln bleiben im Wasser.', 'Eine Tasse Nudelwasser abschöpfen (ca. 200 ml).',
+          '2 Esslöffel davon in die Creme rühren.']},
+    {t: 'Nudeln in die Pfanne', when: 'Zügig',
+     heat: [{z: 'Pfanne', s: 'aus', off: true}],
+     do: ['Die Pfanne ist aus.', 'Nudeln mit der Zange direkt aus dem Topf in die Pfanne heben.',
+          '4 Esslöffel Nudelwasser dazu.', 'Durchschwenken.']},
+    {t: 'Creme drüber und mischen', when: 'Zügig',
+     heat: [{z: 'Pfanne', s: 'aus', off: true}],
+     do: ['Die ganze Creme auf einmal über die Nudeln.', 'Sofort und ununterbrochen mischen, ca. 1 Minute.'],
+     timer: {label: 'Mischen', min: 1}},
+    {t: 'Sauce prüfen', when: 'Letzter Handgriff',
+     heat: [{z: 'Pfanne', s: 'aus oder Stufe 2'}],
+     do: ['Zu flüssig? Pfanne auf Stufe 2, ununterbrochen mischen, 30–60 Sek. Sobald die Sauce dicker wird: sofort vom Herd. Kein Wasser mehr.',
+          'Zu dick? Nudelwasser löffelweise unterrühren.', 'Passt? Dann nichts mehr tun.'],
+     warn: 'Sie war erst zu flüssig, Stufe 2 hat sie gerettet. Diesmal ist die Pfanne kühler, weil der Guanciale gewartet hat – rechne damit, dass du Stufe 2 brauchst. Und schau auf die Anzeige, ob die Platte wirklich läuft.',
+     imgs: [{src: 'img/fluessig.jpg', cap: 'Zu flüssig: unten steht Sauce in der Pfanne.', kind: 'bad'},
+            {src: 'img/gut.jpg', cap: 'Richtig: Die Sauce haftet an den Nudeln.', kind: 'good'}],
+     see: 'Die Sauce haftet an den Nudeln, glänzt und hat keine Rührei-Flocken.'},
+    {t: 'Servieren', when: 'Fertig',
+     heat: [{z: 'Herd', s: 'alles aus', off: true}],
+     do: ['Herd aus, Pfanne runter.', 'Mit der Zange auf zwei Teller drehen.', 'Pfeffer und etwas Käse drüber.', 'Sofort essen.'],
+     imgs: [{src: 'img/teller.jpg', cap: 'So war der Teller letztes Mal.'}]}
+  ]
+}
 ];
 
-// ---------- Speicher ----------
+// ====================== Speicher ======================
 var KEY = 'rezepte.v1';
-function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {custom:{},deleted:[]}; }catch(e){ return {custom:{},deleted:[]}; } }
+function load(){ var s; try{ s = JSON.parse(localStorage.getItem(KEY)); }catch(e){} s = s || {}; s.custom = s.custom || {}; s.deleted = s.deleted || []; s.notes = s.notes || {}; return s; }
 function save(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
+function norm(r){
+  r.steps = (r.steps || []).map(function(s){ return typeof s === 'string' ? {t: '', do: [s]} : s; });
+  return r;
+}
 function all(){
   var s = load(), out = [];
-  BUILTIN.forEach(function(r){ if(s.deleted.indexOf(r.id) < 0 && !s.custom[r.id]) out.push(r); });
-  Object.keys(s.custom).forEach(function(id){ out.push(s.custom[id]); });
+  BUILTIN.forEach(function(r){ if(s.deleted.indexOf(r.id) < 0 && !s.custom[r.id]) out.push(norm(r)); });
+  Object.keys(s.custom).forEach(function(id){ out.push(norm(s.custom[id])); });
   return out.sort(function(a,b){ return a.title.localeCompare(b.title, 'de'); });
 }
 function find(id){ return all().filter(function(r){ return r.id === id; })[0]; }
+// Eigene Notizen: notes[rezeptId] = [{step: Zahl oder -1, text}]
+function notesFor(id, step){ return (load().notes[id] || []).map(function(n, i){ n.i = i; return n; }).filter(function(n){ return step === undefined || n.step === step; }); }
+function addNote(id, step, text){ text = text.trim(); if(!text) return; var s = load(); (s.notes[id] = s.notes[id] || []).push({step: step, text: text}); save(s); }
+function delNote(id, i){ var s = load(); if(s.notes[id]){ s.notes[id].splice(i, 1); save(s); } }
 
-// ---------- Helfer ----------
+// ====================== Helfer ======================
 var UNITS = ['g','kg','ml','l','cl','dl','EL','TL','Prise','Prisen','Stück','Stk','Bund','Zehe','Zehen','Dose','Dosen','Pck','Pck.','Becher','Tasse','Tassen','Scheibe','Scheiben','Msp','Msp.'];
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function fmt(n){
@@ -113,63 +260,172 @@ function parseIng(line){
   return {q:q, u:u, n:rest};
 }
 function ingLine(i){ return ((i.q != null ? String(i.q).replace('.', ',') + (i.u ? ' ' + i.u : '') + ' ' : '') + i.n).trim(); }
+function $(id){ return document.getElementById(id); }
+function tapDone(sel){ [].forEach.call(app.querySelectorAll(sel), function(li){ li.onclick = function(){ li.classList.toggle('done'); }; }); }
 
-// ---------- Ansichten ----------
-var app = document.getElementById('app');
+// ====================== Timer ======================
+var timers = [], audio = null, beepInt = null;
+try{ timers = JSON.parse(localStorage.getItem('rezepte.timers')) || []; }catch(e){}
+function saveTimers(){ try{ localStorage.setItem('rezepte.timers', JSON.stringify(timers)); }catch(e){} }
+function startTimer(label, min){
+  try{ audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); }catch(e){}
+  timers = timers.filter(function(t){ return t.label !== label; });
+  timers.push({label: label, end: Date.now() + min * 60000});
+  saveTimers(); drawTimers();
+}
+function beep(){
+  try{ if(navigator.vibrate) navigator.vibrate([400, 150, 400]); }catch(e){}
+  try{
+    var o = audio.createOscillator(), g = audio.createGain();
+    o.frequency.value = 880; o.connect(g); g.connect(audio.destination);
+    g.gain.setValueAtTime(0.4, audio.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.5);
+    o.start(); o.stop(audio.currentTime + 0.5);
+  }catch(e){}
+}
+function drawTimers(){
+  var now = Date.now(), ringing = false;
+  $('timers').innerHTML = timers.map(function(t, i){
+    var left = Math.ceil((t.end - now) / 1000), ring = left <= 0;
+    if(ring) ringing = true;
+    var mm = Math.floor(Math.max(0, left) / 60), ss = Math.max(0, left) % 60;
+    return '<div class="t' + (ring ? ' ring' : '') + '"><div>' + esc(t.label) + (ring ? ' – JETZT' : '') + '</div>' +
+      '<div style="display:flex;align-items:center;gap:12px"><span>' + mm + ':' + (ss < 10 ? '0' : '') + ss + '</span>' +
+      '<button data-i="' + i + '">' + (ring ? 'Stopp' : '✕') + '</button></div></div>';
+  }).join('');
+  document.body.style.paddingTop = (timers.length * 57) + 'px';
+  if(ringing && !beepInt){ beep(); beepInt = setInterval(beep, 1500); }
+  if(!ringing && beepInt){ clearInterval(beepInt); beepInt = null; }
+}
+$('timers').onclick = function(e){ var b = e.target.closest('button'); if(!b) return; timers.splice(+b.dataset.i, 1); saveTimers(); drawTimers(); };
+setInterval(drawTimers, 500);
+
+// ====================== Ansichten ======================
+var app = $('app');
 var portionsFor = {};
 
 function viewList(){
   var list = all();
+  app.className = '';
   app.innerHTML =
     '<h1>Rezepte</h1><div class="muted">Alles, was ich kochen kann</div>' +
     '<input class="search" id="q" type="search" placeholder="Suchen" autocomplete="off">' +
     '<div id="list"></div>' +
     '<button class="fab" id="add">+ Rezept</button>';
   function draw(){
-    var q = document.getElementById('q').value.trim().toLowerCase();
+    var q = $('q').value.trim().toLowerCase();
     var f = list.filter(function(r){ return !q || r.title.toLowerCase().indexOf(q) >= 0 ||
       r.ingredients.some(function(i){ return i.n.toLowerCase().indexOf(q) >= 0; }); });
-    document.getElementById('list').innerHTML = f.length ? f.map(function(r){
+    $('list').innerHTML = f.length ? f.map(function(r){
       return '<button class="card" data-id="' + esc(r.id) + '"><b>' + esc(r.title) + '</b><span class="muted">' +
-        esc([r.time, r.portions + (r.portions === 1 ? ' Portion' : ' Portionen')].filter(Boolean).join(' · ')) + '</span></button>';
+        esc([r.time, r.portions + (r.portions === 1 ? ' Portion' : ' Portionen'), r.steps.length + ' Schritte'].filter(Boolean).join(' · ')) + '</span></button>';
     }).join('') : '<div class="empty">' + (list.length ? 'Nichts gefunden.' : 'Noch keine Rezepte.') + '</div>';
   }
   draw();
-  document.getElementById('q').oninput = draw;
-  document.getElementById('list').onclick = function(e){ var c = e.target.closest('.card'); if(c) location.hash = '#/r/' + c.dataset.id; };
-  document.getElementById('add').onclick = function(){ location.hash = '#/new'; };
+  $('q').oninput = draw;
+  $('list').onclick = function(e){ var c = e.target.closest('.card'); if(c) location.hash = '#/r/' + c.dataset.id; };
+  $('add').onclick = function(){ location.hash = '#/new'; };
+}
+
+function noteBoxes(id, step){
+  return notesFor(id, step).map(function(n){
+    return '<div class="box-note"><button class="x" data-del="' + n.i + '" aria-label="Notiz löschen">✕</button><b>Deine Notiz</b>' + esc(n.text) + '</div>';
+  }).join('');
 }
 
 function viewDetail(id){
   var r = find(id);
   if(!r){ location.replace('#/'); return; }
   var p = portionsFor[id] || r.portions;
+  app.className = '';
   function draw(){
-    var k = p / r.portions;
+    var k = p / r.portions, mine = notesFor(id);
     app.innerHTML =
-      '<div class="top"><button class="icon-btn" id="back">‹ Rezepte</button><button class="icon-btn" id="edit">Bearbeiten</button></div>' +
-      '<h1>' + esc(r.title) + '</h1>' + (r.time ? '<div class="muted">' + esc(r.time) + '</div>' : '') +
-      '<div class="portions"><span>Portionen</span><div class="stepper"><button id="minus" aria-label="weniger">−</button><span>' + p +
-      '</span><button id="plus" aria-label="mehr">+</button></div></div>' +
-      '<h2>Zutaten</h2><ul class="ing">' + r.ingredients.map(function(i){
-        return '<li><span class="q">' + (i.q != null ? esc(fmt(i.q * k) + (i.u ? ' ' + i.u : '')) : '') + '</span><span>' + esc(i.n) + '</span></li>';
+      '<div class="top"><button class="icon-btn" id="back">‹ Rezepte</button>' + (r.guided ? '' : '<button class="icon-btn" id="edit">Bearbeiten</button>') + '</div>' +
+      '<h1>' + esc(r.title) + '</h1><div class="muted">' + esc([r.sub, r.time].filter(Boolean).join(' · ')) + '</div>' +
+      (r.lessons || mine.length ? '<h2>Fehler vom letzten Mal</h2>' : '') +
+      (r.lessons ? '<div class="box-warn">' + r.lessons.map(function(l){
+        return '<div class="lesson">' + esc(l.bad) + '<span>→ ' + esc(l.fix) + '</span></div>'; }).join('') + '</div>' : '') +
+      mine.map(function(n){
+        return '<div class="box-note"><button class="x" data-del="' + n.i + '" aria-label="Notiz löschen">✕</button><b>Deine Notiz' +
+          (n.step >= 0 && r.steps[n.step] ? ' · Schritt ' + (n.step + 1) : '') + '</b>' + esc(n.text) + '</div>'; }).join('') +
+      (r.good ? '<div class="box-ok"><b>Das war gut</b>' + esc(r.good) + '</div>' : '') +
+      (r.guided ? '' : '<div class="portions"><span>Portionen</span><div class="stepper"><button id="minus" aria-label="weniger">−</button><span>' + p +
+      '</span><button id="plus" aria-label="mehr">+</button></div></div>') +
+      '<h2>Zutaten bereitstellen</h2><ul class="ing">' + r.ingredients.map(function(i){
+        return '<li><span class="box"></span><span class="q">' + (i.q != null ? esc(fmt(i.q * k) + (i.u ? ' ' + i.u : '')) : '') + '</span><span>' + esc(i.n) +
+          (i.d ? '<small>' + esc(i.d) + '</small>' : '') + '</span></li>';
       }).join('') + '</ul>' +
-      '<h2>Zubereitung</h2><ol class="steps">' + r.steps.map(function(s, n){
-        return '<li><span class="n">' + (n + 1) + '</span><span>' + esc(s) + '</span></li>';
-      }).join('') + '</ol>' +
-      (r.notes ? '<h2>Notizen</h2><div class="note">' + esc(r.notes) + '</div>' : '');
-    document.getElementById('back').onclick = function(){ history.length > 1 ? history.back() : (location.hash = '#/'); };
-    document.getElementById('edit').onclick = function(){ location.hash = '#/e/' + id; };
-    document.getElementById('minus').onclick = function(){ if(p > 1){ p--; portionsFor[id] = p; draw(); } };
-    document.getElementById('plus').onclick = function(){ if(p < 99){ p++; portionsFor[id] = p; draw(); } };
-    [].forEach.call(app.querySelectorAll('.ing li, .steps li'), function(li){ li.onclick = function(){ li.classList.toggle('done'); }; });
+      (r.tools ? '<h2>Gerät bereitstellen</h2><ul class="ing">' + r.tools.map(function(t){
+        return '<li><span class="box"></span><span>' + esc(t) + '</span></li>'; }).join('') + '</ul>' +
+        (r.toolsNote ? '<p class="muted">' + esc(r.toolsNote) + '</p>' : '') : '') +
+      (r.notes ? '<h2>Notizen</h2><div class="box-note" style="white-space:pre-wrap">' + esc(r.notes) + '</div>' : '') +
+      '<div class="foot"><div class="in"><div class="row"><button class="next" id="go">Kochen starten · ' + r.steps.length + ' Schritte</button></div></div></div>';
+    $('back').onclick = function(){ location.hash = '#/'; };
+    if($('edit')) $('edit').onclick = function(){ location.hash = '#/e/' + id; };
+    if($('minus')){
+      $('minus').onclick = function(){ if(p > 1){ p--; portionsFor[id] = p; draw(); } };
+      $('plus').onclick = function(){ if(p < 99){ p++; portionsFor[id] = p; draw(); } };
+    }
+    $('go').onclick = function(){ location.hash = '#/c/' + id + '/0'; };
+    tapDone('.ing li');
+    [].forEach.call(app.querySelectorAll('[data-del]'), function(b){ b.onclick = function(){ delNote(id, +b.dataset.del); draw(); }; });
   }
   draw();
+}
+
+function viewCook(id, n){
+  var r = find(id);
+  if(!r || !r.steps.length){ location.replace('#/'); return; }
+  if(n >= r.steps.length){ viewDone(id); return; }
+  var s = r.steps[n], total = r.steps.length;
+  app.className = 'cook';
+  function draw(noteOpen){
+    app.innerHTML =
+      '<div class="top"><button class="icon-btn" id="close">✕ ' + esc(r.title) + '</button><span class="muted" style="padding-right:8px">Schritt ' + (n + 1) + ' von ' + total + '</span></div>' +
+      '<div class="bar"><i style="width:' + Math.round((n + 1) / total * 100) + '%"></i></div>' +
+      (s.when ? '<div class="when">' + esc(s.when) + '</div>' : '') +
+      (s.t ? '<h1>' + esc(s.t) + '</h1>' : '') +
+      (s.heat ? '<div class="heat">' + s.heat.map(function(h){ return '<span class="' + (h.off ? 'off' : '') + '">' + esc(h.z) + ': ' + esc(h.s) + '</span>'; }).join('') + '</div>' : '') +
+      (s.warn ? '<div class="box-warn"><b>Letztes Mal</b>' + esc(s.warn) + '</div>' : '') +
+      noteBoxes(id, n) +
+      '<ul class="do">' + s.do.map(function(d){ return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
+      (s.timer ? '<button class="timer-btn" id="timer">⏱ Timer ' + s.timer.min + ' Min starten · ' + esc(s.timer.label) + '</button>' : '') +
+      (s.imgs || []).map(function(i){ return '<figure class="' + (i.kind || '') + '"><img src="' + esc(i.src) + '" alt=""><figcaption>' + esc(i.cap) + '</figcaption></figure>'; }).join('') +
+      (s.see ? '<div class="box-ok"><b>Daran erkennst du es</b>' + esc(s.see) + '</div>' : '') +
+      (noteOpen
+        ? '<label for="nt">Was soll hier nächstes Mal stehen?</label><textarea class="field" id="nt" style="min-height:90px"></textarea><button class="secondary" id="nsave" style="margin-top:10px">Notiz speichern</button>'
+        : '<button class="link" id="nadd">+ Hier ging was schief – Notiz für nächstes Mal</button>') +
+      '<div class="foot"><div class="in"><div class="row">' +
+      (n > 0 ? '<button class="back" id="prev">Zurück</button>' : '') +
+      '<button class="next" id="next">' + (n + 1 < total ? 'Erledigt · weiter' : 'Fertig gekocht') + '</button></div></div></div>';
+    $('close').onclick = function(){ location.hash = '#/r/' + id; };
+    if($('prev')) $('prev').onclick = function(){ location.hash = '#/c/' + id + '/' + (n - 1); };
+    $('next').onclick = function(){ location.hash = '#/c/' + id + '/' + (n + 1); };
+    if($('timer')) $('timer').onclick = function(){ startTimer(s.timer.label, s.timer.min); };
+    if($('nadd')) $('nadd').onclick = function(){ draw(true); $('nt').focus(); };
+    if($('nsave')) $('nsave').onclick = function(){ addNote(id, n, $('nt').value); draw(false); };
+    tapDone('.do li');
+    [].forEach.call(app.querySelectorAll('[data-del]'), function(b){ b.onclick = function(){ delNote(id, +b.dataset.del); draw(false); }; });
+  }
+  draw(false);
+}
+
+function viewDone(id){
+  var r = find(id);
+  app.className = '';
+  app.innerHTML =
+    '<h1>Geschafft. Guten Appetit!</h1><div class="muted">' + esc(r.title) + '</div>' +
+    '<label for="nt">Nach dem Essen: Was war nicht perfekt? Was machst du nächstes Mal anders?</label>' +
+    '<textarea class="field" id="nt" placeholder="z. B. Guanciale war noch zu weich"></textarea>' +
+    '<p class="muted">Das steht nächstes Mal ganz oben, bevor du anfängst.</p>' +
+    '<button class="primary" id="ok">Speichern und schließen</button>';
+  $('ok').onclick = function(){ addNote(id, -1, $('nt').value); location.hash = '#/r/' + id; };
 }
 
 function viewEdit(id){
   var r = id ? find(id) : null;
   if(id && !r){ location.replace('#/'); return; }
+  app.className = '';
   app.innerHTML =
     '<div class="top"><button class="icon-btn" id="back">‹ Abbrechen</button></div>' +
     '<h1>' + (r ? 'Rezept bearbeiten' : 'Neues Rezept') + '</h1>' +
@@ -177,44 +433,46 @@ function viewEdit(id){
     '<div class="row"><div><label for="p">Portionen</label><input class="field" id="p" type="number" inputmode="numeric" min="1" value="' + (r ? r.portions : 2) + '"></div>' +
     '<div><label for="z">Dauer</label><input class="field" id="z" placeholder="z. B. 25 Min" value="' + esc(r ? r.time : '') + '"></div></div>' +
     '<label for="i">Zutaten – eine pro Zeile, Menge vorne (z. B. „200 g Spaghetti“)</label><textarea class="field" id="i">' + esc(r ? r.ingredients.map(ingLine).join('\n') : '') + '</textarea>' +
-    '<label for="s">Zubereitung – ein Schritt pro Zeile</label><textarea class="field" id="s">' + esc(r ? r.steps.join('\n') : '') + '</textarea>' +
+    '<label for="s">Schritte – eine Handlung pro Zeile. Jede Zeile wird ein eigener Bildschirm.</label><textarea class="field" id="s">' + esc(r ? r.steps.map(function(s){ return s.do.join(' '); }).join('\n') : '') + '</textarea>' +
     '<label for="n">Notizen</label><textarea class="field" id="n" style="min-height:90px">' + esc(r ? r.notes : '') + '</textarea>' +
     '<button class="primary" id="ok">Speichern</button>' +
     (r ? '<button class="danger" id="del">Rezept löschen</button>' : '');
-  function lines(el){ return document.getElementById(el).value.split('\n').map(function(x){ return x.trim(); }).filter(Boolean); }
-  document.getElementById('back').onclick = function(){ history.back(); };
-  document.getElementById('ok').onclick = function(){
-    var title = document.getElementById('t').value.trim();
-    if(!title){ document.getElementById('t').focus(); return; }
+  function lines(el){ return $(el).value.split('\n').map(function(x){ return x.trim(); }).filter(Boolean); }
+  $('back').onclick = function(){ history.back(); };
+  $('ok').onclick = function(){
+    var title = $('t').value.trim();
+    if(!title){ $('t').focus(); return; }
     var s = load(), nid = id || 'r' + Date.now();
     s.custom[nid] = {
       id: nid, title: title,
-      portions: Math.max(1, parseInt(document.getElementById('p').value, 10) || 1),
-      time: document.getElementById('z').value.trim(),
+      portions: Math.max(1, parseInt($('p').value, 10) || 1),
+      time: $('z').value.trim(),
       ingredients: lines('i').map(parseIng), steps: lines('s'),
-      notes: document.getElementById('n').value.trim()
+      notes: $('n').value.trim()
     };
     save(s); delete portionsFor[nid];
     if(id) history.back(); else location.replace('#/r/' + nid);
   };
-  if(r) document.getElementById('del').onclick = function(){
+  if(r) $('del').onclick = function(){
     if(!confirm('„' + r.title + '“ wirklich löschen?')) return;
-    var s = load(); delete s.custom[id];
+    var s = load(); delete s.custom[id]; delete s.notes[id];
     if(BUILTIN.some(function(b){ return b.id === id; }) && s.deleted.indexOf(id) < 0) s.deleted.push(id);
-    save(s); history.go(-2);
+    save(s); location.hash = '#/';
   };
 }
 
 function route(){
   var h = location.hash, m;
   window.scrollTo(0, 0);
-  if((m = h.match(/^#\/r\/(.+)$/))) viewDetail(decodeURIComponent(m[1]));
+  if((m = h.match(/^#\/c\/(.+)\/(\d+)$/))) viewCook(decodeURIComponent(m[1]), +m[2]);
+  else if((m = h.match(/^#\/r\/(.+)$/))) viewDetail(decodeURIComponent(m[1]));
   else if((m = h.match(/^#\/e\/(.+)$/))) viewEdit(decodeURIComponent(m[1]));
   else if(h === '#/new') viewEdit(null);
   else viewList();
 }
 window.addEventListener('hashchange', route);
 route();
+drawTimers();
 </script>
 </body>
 </html>

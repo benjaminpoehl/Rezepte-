@@ -3,6 +3,7 @@ package de.rezepte.app;
 import android.app.Activity;
 import android.os.Bundle;
 import android.view.WindowManager;
+import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 
@@ -18,6 +19,9 @@ public class MainActivity extends Activity {
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        // nötig, damit Bestätigungsdialoge der Seite angezeigt werden
+        web.setWebChromeClient(new WebChromeClient());
         web.setBackgroundColor(getColor(R.color.bg));
         setContentView(web);
         if (saved == null || web.restoreState(saved) == null) {
