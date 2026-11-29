@@ -96,6 +96,7 @@ figure.good img{outline:4px solid var(--ok)} figure.good figcaption{color:var(--
 <body>
 <div id="timers"></div>
 <div id="app"></div>
+<script src="version.js"></script>
 <script>
 // ====================== Eingebaute Rezepte ======================
 // Carbonara: aus dem Kochabend vom 28.11.2026, in korrigierter Reihenfolge
@@ -460,6 +461,7 @@ function viewList(){
     '<h1>Rezepte</h1><div class="muted">Alles, was ich kochen kann</div>' +
     '<input class="search" id="q" type="search" placeholder="Suchen" autocomplete="off">' +
     '<div id="list"></div>' +
+    '<p class="muted" style="font-size:13px;text-align:center;margin-top:28px">' + (window.BUILT ? 'Stand: ' + new Date(BUILT * 1000).toLocaleString('de-DE', {day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit'}) + ' Uhr' : '') + '</p>' +
     '<button class="fab" id="add">+ Rezept</button>';
   function draw(){
     var q = $('q').value.trim().toLowerCase();
@@ -614,8 +616,13 @@ function viewEdit(id){
   };
 }
 
+// Die App hat im Hintergrund einen neuen Stand geladen: auf der Liste sofort neu laden, sonst beim nächsten Besuch der Liste.
+var pendingReload = false;
+window.onAppUpdated = function(){ if(location.hash === '' || location.hash === '#/') location.reload(); else pendingReload = true; };
+
 function route(){
   var h = location.hash, m;
+  if(pendingReload && (h === '' || h === '#/')){ location.reload(); return; }
   window.scrollTo(0, 0);
   if((m = h.match(/^#\/c\/(.+)\/(\d+)$/))) viewCook(decodeURIComponent(m[1]), +m[2]);
   else if((m = h.match(/^#\/r\/(.+)$/))) viewDetail(decodeURIComponent(m[1]));
