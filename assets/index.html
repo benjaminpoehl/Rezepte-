@@ -260,7 +260,7 @@ var BUILTIN = [
     {q: 500, u: 'g', n: 'Kleine festkochende Kartoffeln'},
     {q: 1, u: 'l', n: 'Wasser für die Kartoffeln', d: '1× voller Messbecher, dazu 1 gestrichener TL Salz (5 g)'},
     {q: 20, u: 'g', n: 'Butter'},
-    {q: 1, u: 'Bund', n: 'Glatte Petersilie'}
+    {q: 1, u: 'Bund', n: 'Glatte Petersilie', d: 'du brauchst nur die Hälfte: 2 gehäufte EL gehackt'}
   ],
   tools: ['Größte Pfanne, dazu ein passender Deckel für den Notfall', 'Topf mit Deckel für die Kartoffeln', '3 tiefe Teller',
     'Zange oder Pfannenwender', 'Esslöffel und Holzkochlöffel', 'Gabel', 'Küchenpapier und Frischhaltefolie',
@@ -274,7 +274,7 @@ var BUILTIN = [
      see: 'Die Kartoffeln sind knapp mit Wasser bedeckt. Schauen noch welche heraus: noch 500 ml Wasser (halber Messbecher) und ½ TL Salz dazu.'},
     {t: 'Petersilie hacken', when: 'Während das Wasser heiß wird',
      heat: [{z: 'Topf', s: 'Stufe 9'}],
-     do: ['Petersilie waschen und trocken schütteln.', 'Blätter abzupfen und fein hacken.', 'Zitrone in Spalten schneiden.', 'Beides beiseite stellen.']},
+     do: ['Den halben Bund Petersilie nehmen, waschen und trocken schütteln.', 'Blätter abzupfen und fein hacken, bis du 2 gehäufte Esslöffel hast.', 'Zitrone in Spalten schneiden.', 'Beides beiseite stellen.']},
     {t: 'Kocht das Wasser?', when: 'Kartoffeln',
      heat: [{z: 'Topf', s: 'Stufe 5'}],
      do: ['Noch nicht? Kurz warten.', 'Sobald es kocht: Topf auf Stufe 5.', 'Timer starten.'],
@@ -301,7 +301,7 @@ var BUILTIN = [
     {t: 'Kartoffeln fertig machen', when: 'Wenn der Kartoffel-Timer klingelt',
      heat: [{z: 'Topf', s: 'aus', off: true}, {z: 'Ofen', s: '80 °C'}],
      do: ['Mit der Messerspitze in eine Kartoffel stechen.', 'Gar? Abgießen und zurück in den Topf.',
-          '20 g Butter und die gehackte Petersilie dazu, schwenken.', 'Deckel drauf, Herd aus.'],
+          '20 g Butter und die 2 EL gehackte Petersilie dazu, schwenken.', 'Deckel drauf, Herd aus.'],
      see: 'Die Messerspitze gleitet ohne Widerstand hinein, und die Kartoffel rutscht von selbst wieder ab. Zugedeckt bleiben sie eine Viertelstunde heiß.'},
     {t: 'Fett aufsetzen', when: '13 Minuten vor dem Essen · ab jetzt am Herd bleiben',
      heat: [{z: 'Pfanne', s: 'Stufe 5'}, {z: 'Ofen', s: '80 °C'}],
