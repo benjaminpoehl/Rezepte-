@@ -74,6 +74,7 @@ textarea.field{min-height:150px;resize:vertical;line-height:1.45}
 .do li.done{opacity:.4;text-decoration:line-through}
 figure{margin:16px 0 0}
 figure img{width:100%;max-height:340px;object-fit:cover;border-radius:14px;display:block}
+figure svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:14px}
 figcaption{font-size:15px;color:var(--muted);margin-top:6px}
 figure.bad img{outline:4px solid var(--warn)} figure.bad figcaption{color:var(--warn);font-weight:600}
 figure.good img{outline:4px solid var(--ok)} figure.good figcaption{color:var(--ok);font-weight:600}
@@ -221,8 +222,157 @@ var BUILTIN = [
      do: ['Herd aus, Pfanne runter.', 'Mit der Zange auf zwei Teller drehen.', 'Pfeffer und etwas Käse drüber.', 'Sofort essen.'],
      imgs: [{src: 'img/teller.jpg', cap: 'So war der Teller letztes Mal.'}]}
   ]
+},
+// Wiener Schnitzel: aus der Schulung vom 29.11.2026 (noch nicht gekocht).
+{
+  id: 'schnitzel',
+  title: 'Wiener Schnitzel',
+  guided: true,
+  portions: 2,
+  time: '40 Min',
+  sub: 'Mit Petersilkartoffeln · für euch zwei',
+  rule: 'Lehre aus der Carbonara: Was warten kann, kommt zuerst. Die Kartoffeln bleiben zugedeckt lange heiß. Ein Schnitzel wartet nie – es kommt ganz zum Schluss.',
+  good: 'Drei Dinge entscheiden: dünnes Fleisch (4 mm), lockere Panier, heißes Fett (gut 1 cm hoch). Der Rest ist Reihenfolge.',
+  safety: ['Kein Wasser ins heiße Fett. Auch nasse Löffel und Zangen vorher abtrocknen.',
+    'Pfannenstiel nach hinten drehen. Kein Kind auf dem Arm, solange die Pfanne heiß ist.',
+    'Fett raucht: sofort runterschalten und die Pfanne von der Platte ziehen.',
+    'Fett brennt: Deckel drauf, Herd aus. Niemals mit Wasser löschen.',
+    'Nach dem Essen das Fett in der Pfanne ganz abkühlen lassen. Nicht in den Abfluss gießen.'],
+  trouble: [
+    {p: 'Panier flach und fest statt wellig', u: 'Brösel angepresst, zu wenig Fett in der Pfanne oder kein Fett auf der Oberseite.', a: 'Locker panieren, gut 1 cm Fett, überlöffeln.'},
+    {p: 'Fettig, blass, weich', u: 'Fett zu kalt oder zwei Schnitzel gleichzeitig in der Pfanne.', a: 'Löffeltest abwarten, einzeln ausbacken.'},
+    {p: 'Außen dunkel nach einer Minute', u: 'Fett zu heiß.', a: 'Eine Stufe runterschalten und vor dem nächsten Schnitzel kurz warten.'},
+    {p: 'Panier reißt oder fällt ab', u: 'Fleisch war nass, zu viel Mehl oder mit der Gabel eingestochen.', a: 'Trocken tupfen, Mehl abklopfen, mit Zange oder Wender wenden.'},
+    {p: 'Fleisch zäh oder trocken', u: 'Zu dick geklopft oder zu lange im Fett.', a: 'Wirklich 4 mm, höchstens 4 Minuten.'},
+    {p: 'Knusprig aus der Pfanne, weich auf dem Teller', u: 'Abgedeckt oder gestapelt warm gehalten.', a: 'Offen auf dem Gitterrost, dann sofort servieren.'}
+  ],
+  ingredients: [
+    {q: 2, u: '', n: 'Kalbsschnitzel aus der Oberschale', d: 'je ca. 150 g, beim Metzger auf 4 mm klopfen lassen'},
+    {q: 500, u: 'g', n: 'Butterschmalz', d: '2 Packungen. Oder 250 g und mit Sonnenblumenöl auffüllen'},
+    {q: 100, u: 'g', n: 'Semmelbrösel'},
+    {q: 50, u: 'g', n: 'Mehl'},
+    {q: 2, u: '', n: 'Eier'},
+    {q: 1, u: '', n: 'Zitrone'},
+    {q: null, u: '', n: 'Preiselbeeren im Glas'},
+    {q: null, u: '', n: 'Salz'},
+    {q: 500, u: 'g', n: 'Kleine festkochende Kartoffeln'},
+    {q: 20, u: 'g', n: 'Butter'},
+    {q: 1, u: 'Bund', n: 'Glatte Petersilie'}
+  ],
+  tools: ['Größte Pfanne, dazu ein passender Deckel für den Notfall', 'Topf mit Deckel für die Kartoffeln', '3 tiefe Teller',
+    'Zange oder Pfannenwender', 'Esslöffel und Holzkochlöffel', 'Gabel', 'Küchenpapier und Frischhaltefolie',
+    'Kleiner Topf zum Klopfen', 'Sparschäler, Brett und Messer', 'Gitterrost im Backofen'],
+  steps: [
+    {t: 'Kartoffeln schälen', when: '40 Minuten vor dem Essen',
+     do: ['500 g Kartoffeln schälen.', 'Größere halbieren, damit alle etwa gleich groß sind.']},
+    {t: 'Kartoffeln aufsetzen', when: 'Kartoffeln',
+     heat: [{z: 'Topf', s: 'Stufe 9'}],
+     do: ['Kartoffeln in den Topf.', 'Mit kaltem Wasser bedecken.', '1 TL Salz dazu.', 'Deckel drauf, Stufe 9.']},
+    {t: 'Petersilie hacken', when: 'Während das Wasser heiß wird',
+     heat: [{z: 'Topf', s: 'Stufe 9'}],
+     do: ['Petersilie waschen und trocken schütteln.', 'Blätter abzupfen und fein hacken.', 'Zitrone in Spalten schneiden.', 'Beides beiseite stellen.']},
+    {t: 'Kocht das Wasser?', when: 'Kartoffeln',
+     heat: [{z: 'Topf', s: 'Stufe 5'}],
+     do: ['Noch nicht? Kurz warten.', 'Sobald es kocht: Topf auf Stufe 5.', 'Timer starten.'],
+     timer: {label: 'Kartoffeln prüfen', min: 18}},
+    {t: 'Fleisch prüfen und klopfen', when: 'Während die Kartoffeln kochen',
+     heat: [{z: 'Topf', s: 'Stufe 5'}],
+     do: ['Schnitzel aus dem Kühlschrank nehmen und mit Küchenpapier trocken tupfen.',
+          'Dicke prüfen: 4 mm sind etwa zwei 2-Euro-Münzen übereinander.',
+          'Wo es dicker ist: zwischen zwei Lagen Frischhaltefolie legen und mit dem Boden des kleinen Topfs von der Mitte nach außen klopfen. Eher schieben als hämmern.',
+          'Hat der Metzger schon geklopft, prüfst du nur die Dicke.'],
+     see: 'Gleichmäßig dünn, keine Löcher, deutlich größer als vorher. Bei 4 mm ist das Fleisch genau dann gar, wenn die Panier goldbraun ist.'},
+    {t: 'Panierstraße aufbauen', when: 'Aufbauen, noch nicht panieren',
+     heat: [{z: 'Topf', s: 'Stufe 5'}],
+     do: ['Drei tiefe Teller in eine Reihe Richtung Herd: Mehl, Eier, Brösel.',
+          '50 g Mehl in den ersten, 100 g Brösel in den dritten.',
+          '2 Eier in den mittleren. Mit Gabel und einer Prise Salz verquirlen, bis keine Schlieren mehr zu sehen sind.'],
+     imgs: [{svg: 'strasse', cap: 'Die Reihe zeigt Richtung Herd.'}]},
+    {t: 'Alles bereitlegen', when: 'Aufbauen',
+     heat: [{z: 'Topf', s: 'Stufe 5'}, {z: 'Ofen', s: '80 °C'}],
+     do: ['Neben den Herd: Zange oder Wender, Esslöffel, Holzkochlöffel. Alles trocken.',
+          'Ein Teller mit Küchenpapier.', 'Backofen auf 80 °C, Gitterrost auf die mittlere Schiene.',
+          'Pfannendeckel für den Notfall griffbereit.'],
+     see: 'Du kannst vom Mehl bis zum Teller durcharbeiten, ohne eine Schublade zu öffnen.'},
+    {t: 'Kartoffeln fertig machen', when: 'Wenn der Kartoffel-Timer klingelt',
+     heat: [{z: 'Topf', s: 'aus', off: true}, {z: 'Ofen', s: '80 °C'}],
+     do: ['Mit der Messerspitze in eine Kartoffel stechen.', 'Gar? Abgießen und zurück in den Topf.',
+          '20 g Butter und die gehackte Petersilie dazu, schwenken.', 'Deckel drauf, Herd aus.'],
+     see: 'Die Messerspitze gleitet ohne Widerstand hinein, und die Kartoffel rutscht von selbst wieder ab. Zugedeckt bleiben sie eine Viertelstunde heiß.'},
+    {t: 'Fett aufsetzen', when: '13 Minuten vor dem Essen · ab jetzt am Herd bleiben',
+     heat: [{z: 'Pfanne', s: 'Stufe 5'}, {z: 'Ofen', s: '80 °C'}],
+     do: ['500 g Butterschmalz in die große Pfanne.', 'Stufe 5. Es schmilzt und wärmt langsam vor.', 'Pfannenstiel nach hinten drehen.'],
+     warnLabel: 'Sicherheit',
+     warn: 'Ab jetzt gehst du nicht mehr weg. Kein Kind auf dem Arm. Kein Wasser ins Fett – nasse Löffel und Zangen abtrocknen. Fett brennt: Deckel drauf, Herd aus, niemals Wasser.',
+     see: 'Geschmolzen steht das Fett gut 1 cm hoch. Zu wenig? Mit Sonnenblumenöl auffüllen.'},
+    {t: 'Beide Schnitzel panieren', when: 'Während das Fett schmilzt',
+     heat: [{z: 'Pfanne', s: 'Stufe 5'}, {z: 'Ofen', s: '80 °C'}],
+     do: ['Schnitzel auf beiden Seiten salzen.', 'Mehl: wenden, überschüssiges Mehl abklopfen.',
+          'Ei: durchziehen, abtropfen lassen.',
+          'Brösel: hineinlegen, Brösel darüberhäufen, nur leicht andrücken, abschütteln.',
+          'Eine Hand bleibt trocken (Mehl, Brösel), die andere wird nass (Ei).'],
+     warnLabel: 'Achtung',
+     warn: 'Brösel nicht festpressen. Fest angepresste Brösel kleben am Fleisch, dann kann sich die Panier nicht heben.',
+     imgs: [{svg: 'strasse', cap: 'Mehl abklopfen · Ei abtropfen · Brösel nicht pressen.'}]},
+    {t: 'Fett testen', when: 'Löffeltest',
+     heat: [{z: 'Pfanne', s: 'Stufe 7'}, {z: 'Ofen', s: '80 °C'}],
+     do: ['Pfanne auf Stufe 7. Timer starten.', 'Nach 1 Minute den Stiel des Holzkochlöffels ins Fett halten.',
+          'Keine Bläschen? 30 Sekunden warten und noch einmal testen.', 'Rauch? Sofort runterschalten.'],
+     timer: {label: 'Löffeltest', min: 1},
+     imgs: [{svg: 'loeffel', cap: 'Der Löffeltest entscheidet, nicht die Herdstufe.'}],
+     see: 'Am Löffelstiel perlen sofort viele kleine Bläschen. Ein Brösel, der hineinfällt, zischt und schwimmt oben.'},
+    {t: 'Schnitzel 1 ausbacken', when: 'Die letzten 8 Minuten',
+     heat: [{z: 'Pfanne', s: 'Stufe 7'}, {z: 'Ofen', s: '80 °C'}],
+     do: ['Das erste Schnitzel vom Körper weg ins Fett legen. Immer nur eines. Timer starten.',
+          'Mit dem Esslöffel heißes Fett über die Oberseite schöpfen. Oder die Pfanne leicht hin und her rütteln.',
+          'Rand goldbraun (nach 1,5–2 Min)? Einmal wenden, mit Zange oder Wender. Nicht einstechen. Timer nochmal starten.',
+          'Zweite Seite wieder 1,5–2 Min.'],
+     timer: {label: 'Schnitzel: Farbe prüfen', min: 2},
+     imgs: [{svg: 'farbe', cap: 'Die Farbe entscheidet, nicht die Uhr.'}],
+     see: 'Es brutzelt gleichmäßig und lebhaft, ohne zu rauchen. Die Panier bläht sich sichtbar auf.'},
+    {t: 'Schnitzel 1 in den Ofen', when: 'Sofort danach',
+     heat: [{z: 'Pfanne', s: 'Stufe 7'}, {z: 'Ofen', s: '80 °C'}],
+     do: ['Schnitzel kurz auf das Küchenpapier legen.', 'Dann offen auf den Gitterrost im Ofen.'],
+     warnLabel: 'Achtung',
+     warn: 'Nicht abdecken, nicht stapeln. Der Dampf weicht die Panier in wenigen Minuten auf.'},
+    {t: 'Schnitzel 2 ausbacken', when: 'Gleich weiter',
+     heat: [{z: 'Pfanne', s: 'Stufe 7'}, {z: 'Ofen', s: '80 °C'}],
+     do: ['Löffeltest wiederholen: Perlen Bläschen am Stiel?', 'Schnitzel vom Körper weg ins Fett. Timer starten.',
+          'Fett überlöffeln oder Pfanne rütteln.', 'Rand goldbraun: einmal wenden, Timer nochmal starten.', 'Zweite Seite 1,5–2 Min, dann kurz aufs Küchenpapier.'],
+     timer: {label: 'Schnitzel: Farbe prüfen', min: 2},
+     imgs: [{svg: 'farbe', cap: 'Die Farbe entscheidet, nicht die Uhr.'}]},
+    {t: 'Servieren', when: 'Fertig',
+     heat: [{z: 'Herd und Ofen', s: 'alles aus', off: true}],
+     do: ['Herd aus, Ofen aus.', 'Schnitzel auf die Teller. Zitronenspalte dazu, Preiselbeeren und Kartoffeln daneben.',
+          'Sofort essen. Die Zitrone erst am Tisch darüber auspressen.',
+          'Das Fett bleibt in der Pfanne stehen, bis es ganz kalt ist.'],
+     see: 'Die Panier knistert beim Anschneiden und hebt sich als eigene Schicht vom Fleisch ab.'}
+  ]
 }
 ];
+
+// ====================== Zeichnungen ======================
+var SVG = {
+  strasse: '<svg viewBox="0 0 360 130" font-family="system-ui,sans-serif" text-anchor="middle" fill="currentColor">' +
+    '<circle cx="50" cy="48" r="34" fill="#F1E8D6" stroke="currentColor" stroke-width="2"/><circle cx="136" cy="48" r="34" fill="#EDB32B" stroke="currentColor" stroke-width="2"/>' +
+    '<circle cx="222" cy="48" r="34" fill="#E3C48A" stroke="currentColor" stroke-width="2"/><circle cx="308" cy="48" r="34" fill="#F0CF62" stroke="currentColor" stroke-width="6"/>' +
+    '<g font-size="20" font-weight="700"><text x="93" y="55">›</text><text x="179" y="55">›</text><text x="265" y="55">›</text></g>' +
+    '<g font-size="14" font-weight="700"><text x="50" y="104">1 Mehl</text><text x="136" y="104">2 Ei</text><text x="222" y="104">3 Brösel</text><text x="308" y="104">4 Pfanne</text></g>' +
+    '<g font-size="12"><text x="50" y="121">trockene Hand</text><text x="136" y="121">nasse Hand</text><text x="222" y="121">trockene Hand</text><text x="308" y="121">sofort rein</text></g></svg>',
+  loeffel: '<svg viewBox="0 0 360 140" font-family="system-ui,sans-serif" text-anchor="middle" fill="currentColor">' +
+    [[60, '#F0CF62', 'zu kalt', 'keine Bläschen', 0], [180, '#F0CF62', '✓ richtig', 'viele Bläschen', 1], [300, '#C98F2B', 'zu heiß', 'Rauch: runter', 2]].map(function(a){
+      var x = a[0], b = '';
+      if(a[4] >= 1) for(var i = 0; i < 5; i++) b += '<circle cx="' + (x - 14 + i * 6) + '" cy="' + (78 - (i % 2) * 6) + '" r="2.5" fill="none" stroke="currentColor"/>';
+      if(a[4] === 2) b += '<path d="M' + (x - 22) + ',44 q-6,-8 0,-16 q6,-8 0,-16 M' + (x - 10) + ',44 q-6,-8 0,-16 q6,-8 0,-16" fill="none" stroke="currentColor" stroke-width="2"/>';
+      return '<rect x="' + (x - 42) + '" y="68" width="84" height="22" fill="' + a[1] + '"/><path d="M' + (x - 46) + ',52 l4,40 h84 l4,-40" fill="none" stroke="currentColor" stroke-width="4"/>' +
+        '<line x1="' + (x + 22) + '" y1="22" x2="' + x + '" y2="86" stroke="#B98A52" stroke-width="6" stroke-linecap="round"/>' + b +
+        '<text x="' + x + '" y="112" font-size="14" font-weight="700">' + a[2] + '</text><text x="' + x + '" y="130" font-size="12">' + a[3] + '</text>';
+    }).join('') + '</svg>',
+  farbe: '<svg viewBox="0 0 360 120" font-family="system-ui,sans-serif" text-anchor="middle" fill="currentColor">' +
+    '<rect x="18" y="14" width="96" height="56" rx="20" fill="#EAD3A0"/><rect x="132" y="14" width="96" height="56" rx="20" fill="#D2922E" stroke="currentColor" stroke-width="4"/><rect x="246" y="14" width="96" height="56" rx="20" fill="#7A4A1E"/>' +
+    '<g font-size="14" font-weight="700"><text x="66" y="92">zu hell</text><text x="180" y="92">✓ goldbraun</text><text x="294" y="92">zu dunkel</text></g>' +
+    '<g font-size="12"><text x="66" y="110">weiterbacken</text><text x="180" y="110">wenden oder raus</text><text x="294" y="110">Fett war zu heiß</text></g></svg>'
+};
 
 // ====================== Speicher ======================
 var KEY = 'rezepte.v1';
@@ -348,7 +498,8 @@ function viewDetail(id){
       mine.map(function(n){
         return '<div class="box-note"><button class="x" data-del="' + n.i + '" aria-label="Notiz löschen">✕</button><b>Deine Notiz' +
           (n.step >= 0 && r.steps[n.step] ? ' · Schritt ' + (n.step + 1) : '') + '</b>' + esc(n.text) + '</div>'; }).join('') +
-      (r.good ? '<div class="box-ok"><b>Das war gut</b>' + esc(r.good) + '</div>' : '') +
+      (r.rule ? '<div class="box-warn"><b>Die Regel</b>' + esc(r.rule) + '</div>' : '') +
+      (r.good ? '<div class="box-ok"><b>' + (r.lessons ? 'Das war gut' : 'Darauf kommt es an') + '</b>' + esc(r.good) + '</div>' : '') +
       (r.guided ? '' : '<div class="portions"><span>Portionen</span><div class="stepper"><button id="minus" aria-label="weniger">−</button><span>' + p +
       '</span><button id="plus" aria-label="mehr">+</button></div></div>') +
       '<h2>Zutaten bereitstellen</h2><ul class="ing">' + r.ingredients.map(function(i){
@@ -358,6 +509,8 @@ function viewDetail(id){
       (r.tools ? '<h2>Gerät bereitstellen</h2><ul class="ing">' + r.tools.map(function(t){
         return '<li><span class="box"></span><span>' + esc(t) + '</span></li>'; }).join('') + '</ul>' +
         (r.toolsNote ? '<p class="muted">' + esc(r.toolsNote) + '</p>' : '') : '') +
+      (r.safety ? '<h2>Sicherheit am heißen Fett</h2><div class="box-warn">' + r.safety.map(function(x){ return '<div class="lesson">' + esc(x) + '</div>'; }).join('') + '</div>' : '') +
+      (r.trouble ? '<h2>Wenn etwas schiefgeht</h2>' + r.trouble.map(function(x){ return '<div class="lesson"><b>' + esc(x.p) + '</b><span>Ursache: ' + esc(x.u) + '</span><span>Abhilfe: ' + esc(x.a) + '</span></div>'; }).join('') : '') +
       (r.notes ? '<h2>Notizen</h2><div class="box-note" style="white-space:pre-wrap">' + esc(r.notes) + '</div>' : '') +
       '<div class="foot"><div class="in"><div class="row"><button class="next" id="go">Kochen starten · ' + r.steps.length + ' Schritte</button></div></div></div>';
     $('back').onclick = function(){ location.hash = '#/'; };
@@ -386,11 +539,11 @@ function viewCook(id, n){
       (s.when ? '<div class="when">' + esc(s.when) + '</div>' : '') +
       (s.t ? '<h1>' + esc(s.t) + '</h1>' : '') +
       (s.heat ? '<div class="heat">' + s.heat.map(function(h){ return '<span class="' + (h.off ? 'off' : '') + '">' + esc(h.z) + ': ' + esc(h.s) + '</span>'; }).join('') + '</div>' : '') +
-      (s.warn ? '<div class="box-warn"><b>Letztes Mal</b>' + esc(s.warn) + '</div>' : '') +
+      (s.warn ? '<div class="box-warn"><b>' + esc(s.warnLabel || 'Letztes Mal') + '</b>' + esc(s.warn) + '</div>' : '') +
       noteBoxes(id, n) +
       '<ul class="do">' + s.do.map(function(d){ return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
       (s.timer ? '<button class="timer-btn" id="timer">⏱ Timer ' + s.timer.min + ' Min starten · ' + esc(s.timer.label) + '</button>' : '') +
-      (s.imgs || []).map(function(i){ return '<figure class="' + (i.kind || '') + '"><img src="' + esc(i.src) + '" alt=""><figcaption>' + esc(i.cap) + '</figcaption></figure>'; }).join('') +
+      (s.imgs || []).map(function(i){ return '<figure class="' + (i.kind || '') + '">' + (i.svg ? SVG[i.svg] : '<img src="' + esc(i.src) + '" alt="">') + '<figcaption>' + esc(i.cap) + '</figcaption></figure>'; }).join('') +
       (s.see ? '<div class="box-ok"><b>Daran erkennst du es</b>' + esc(s.see) + '</div>' : '') +
       (noteOpen
         ? '<label for="nt">Was soll hier nächstes Mal stehen?</label><textarea class="field" id="nt" style="min-height:90px"></textarea><button class="secondary" id="nsave" style="margin-top:10px">Notiz speichern</button>'
